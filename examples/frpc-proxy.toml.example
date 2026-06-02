@@ -1,0 +1,37 @@
+# frpc 被访问方配置（内网机器：把本地服务暴露给中转机）— 脱敏模板
+# 运行：frpc -c frpc-proxy.toml
+
+serverAddr = "<HK_RELAY_PUBLIC_IP>"   # 香港中转机公网 IP
+serverPort = 7000
+auth.method = "token"
+auth.token = "<FRPS_TOKEN>"
+
+# ===== 跨境可靠性标准参数（强烈建议全加）=====
+loginFailExit = false                 # 首次连不上不退出，持续重连
+transport.poolCount = 10
+transport.tcpMux = true
+transport.tcpMuxKeepaliveInterval = 60
+transport.heartbeatInterval = 10
+transport.heartbeatTimeout = 180
+transport.dialServerTimeout = 10
+transport.dialServerKeepalive = 7200
+
+log.to = "/path/to/frpc.log"
+log.level = "info"
+log.maxDays = 7
+
+# ===== STCP 代理：把本地 SSH 暴露 =====
+[[proxies]]
+name = "myhost_ssh"                   # 全局唯一名称
+type = "stcp"
+secretKey = "<YOUR_SECRET_KEY>"       # 访问方需用同一把 key
+localIP = "127.0.0.1"
+localPort = 22
+
+# ===== STCP 代理：把本地 VNC 暴露 =====
+[[proxies]]
+name = "myhost_vnc"
+type = "stcp"
+secretKey = "<YOUR_SECRET_KEY>"
+localIP = "127.0.0.1"
+localPort = 5901

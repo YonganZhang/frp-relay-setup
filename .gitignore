@@ -1,0 +1,15 @@
+# 白名单模式：默认全忽略，只放行脱敏文档，防止真实凭证误入
+/*
+!.gitignore
+!README.md
+!examples/
+examples/*
+!examples/*.example
+
+# 永不进仓库（真实凭证）
+*.toml
+!*.example
+secrets*
+*credential*
+*.key
+*.pem

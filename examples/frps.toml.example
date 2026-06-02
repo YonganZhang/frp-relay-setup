@@ -1,0 +1,17 @@
+# frps 服务端配置（香港中转机）— 脱敏模板
+# 部署：/etc/frp/frps.toml + systemd 服务
+# 真实 token / 密码经私密渠道单独提供
+
+bindPort = 7000                       # frpc 接入端口（安全组需放行 TCP 7000）
+
+auth.method = "token"
+auth.token = "<FRPS_TOKEN>"           # ← 占位符，所有 frpc 需用同一 token
+
+# 管理面板（仅本地，勿对公网开放）
+webServer.addr = "127.0.0.1"
+webServer.port = 7500
+webServer.user = "<DASH_USER>"
+webServer.password = "<DASH_PASS>"
+
+# 跨境链路：服务端心跳容忍。客户端 heartbeatTimeout 必须 > 此值
+transport.heartbeatTimeout = 90

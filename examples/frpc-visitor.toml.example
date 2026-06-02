@@ -1,0 +1,22 @@
+# frpc 访问方配置（外部客户端：连入内网服务）— 脱敏模板
+# 运行：frpc -c frpc-visitor.toml
+# 启动后本地 127.0.0.1:6122 即代表内网机 SSH，ssh -p 6122 user@127.0.0.1 即可
+
+serverAddr = "<HK_RELAY_PUBLIC_IP>"
+serverPort = 7000
+auth.method = "token"
+auth.token = "<FRPS_TOKEN>"
+
+loginFailExit = false
+transport.tcpMux = true
+transport.heartbeatInterval = 10
+transport.heartbeatTimeout = 180
+
+# ===== STCP 访问方：连内网机 SSH =====
+[[visitors]]
+name = "myhost_ssh_visitor"
+type = "stcp"
+serverName = "myhost_ssh"             # 必须与被访问方 proxy 的 name 一致
+secretKey = "<YOUR_SECRET_KEY>"       # 必须与被访问方同一把 key
+bindAddr = "127.0.0.1"
+bindPort = 6122                       # 本地监听端口
